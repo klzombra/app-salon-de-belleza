@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Permiso para conexión con Supabase -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
@@ -15,10 +16,9 @@
         android:theme="@style/Theme.MyApplicationArturoCashFaster"
         tools:targetApi="31">
 
-        <!-- UserManagementActivity ahora es la actividad principal -->
+        <!-- LOGIN ACTIVITY (Pantalla inicial del app) -->
         <activity
-            android:name=".UserManagementActivity"
-            android:label="User Management"
+            android:name=".MainActivity"
             android:exported="true"
             android:theme="@style/Theme.MyApplicationArturoCashFaster">
             <intent-filter>
@@ -27,11 +27,25 @@
             </intent-filter>
         </activity>
 
-        <!-- MainActivity sigue estando, pero ya no es la principal -->
         <activity
-            android:name=".MainActivity"
-            android:exported="true"
+            android:name=".LoginActivity"
+            android:exported="false"
             android:theme="@style/Theme.MyApplicationArturoCashFaster" />
+
+        <!-- REGISTER ACTIVITY -->
+        <activity
+            android:name=".RegisterActivity"
+            android:exported="false"
+            android:label="Registrarse"
+            android:theme="@style/Theme.MyApplicationArturoCashFaster" />
+
+        <!-- PERFIL DEL USUARIO (después del login) -->
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false"
+            android:label="Mi Perfil"
+            android:theme="@style/Theme.MyApplicationArturoCashFaster" />
+
 
     </application>
 

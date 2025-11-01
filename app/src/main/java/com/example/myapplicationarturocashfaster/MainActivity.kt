@@ -3,66 +3,50 @@ package com.example.myapplicationarturocashfaster
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
+import android.view.View
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.navigation.findNavController
-import androidx.navigation.ui.AppBarConfiguration
-import androidx.navigation.ui.navigateUp
-import androidx.navigation.ui.setupActionBarWithNavController
-import android.view.Menu
-import android.view.MenuItem
-import com.example.myapplicationarturocashfaster.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var appBarConfiguration: AppBarConfiguration
-    private lateinit var binding: ActivityMainBinding
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        binding = ActivityMainBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-        setSupportActionBar(binding.toolbar)
-
-        val navController = findNavController(R.id.nav_host_fragment_content_main)
-        appBarConfiguration = AppBarConfiguration(navController.graph)
-        setupActionBarWithNavController(navController, appBarConfiguration)
-
-        binding.fab.setOnClickListener { view ->
-            Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                .setAction("Action", null)
-                .setAnchorView(R.id.fab).show()
-        }
-
-        // Agregar funcionalidad al nuevo botón de Google
-        binding.fabGoogle.setOnClickListener {
-            val googleIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com"))
-            startActivity(googleIntent)
-        }
+        setContentView(R.layout.activity_main)
     }
 
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        // Inflate the menu; this adds items to the action bar if it is present.
-        menuInflater.inflate(R.menu.menu_main, menu)
-        return true
+    // Métodos para los botones del header
+    fun onLoginClick(view: View) {
+        startActivity(Intent(this, LoginActivity::class.java))
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        // Handle action bar item clicks here. The action bar will
-        // automatically handle clicks on the Home/Up button, so long
-        // as you specify a parent activity in AndroidManifest.xml.
-        return when (item.itemId) {
-            R.id.action_settings -> true
-            else -> super.onOptionsItemSelected(item)
+    fun onRegisterClick(view: View) {
+        startActivity(Intent(this, RegisterActivity::class.java))
+    }
+
+    // Métodos para las acciones principales
+    fun onBookAppointment(view: View) {
+        val intent = Intent(Intent.ACTION_DIAL).apply {
+            data = Uri.parse("tel:+573001234567")
+        }
+        try {
+            startActivity(intent)
+        } catch (e: Exception) {
+            Toast.makeText(this, "No se puede realizar la llamada", Toast.LENGTH_SHORT).show()
         }
     }
 
-    override fun onSupportNavigateUp(): Boolean {
-        val navController = findNavController(R.id.nav_host_fragment_content_main)
-        return navController.navigateUp(appBarConfiguration)
-                || super.onSupportNavigateUp()
+    fun onViewLocation(view: View) {
+        val uri = Uri.parse("geo:0,0?q=Salón+de+Belleza+Belleza+Express")
+        val intent = Intent(Intent.ACTION_VIEW, uri)
+        try {
+            startActivity(intent)
+        } catch (e: Exception) {
+            Toast.makeText(this, "No se puede abrir el mapa", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    // Método para cuando se hace click en un servicio
+    fun onServiceClick(view: View) {
+        Toast.makeText(this, "Próximamente podrás agendar este servicio", Toast.LENGTH_SHORT).show()
     }
 }
-
