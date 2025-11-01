@@ -12,15 +12,23 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        // Verificar si viene de un login exitoso
+        val fromLogin = intent.getBooleanExtra("fromLogin", false)
+        if (fromLogin) {
+            Toast.makeText(this, "¡Bienvenido!", Toast.LENGTH_SHORT).show()
+        }
     }
 
     // Métodos para los botones del header
     fun onLoginClick(view: View) {
-        startActivity(Intent(this, LoginActivity::class.java))
+        val intent = Intent(this, LoginActivity::class.java)
+        startActivity(intent)
     }
 
     fun onRegisterClick(view: View) {
-        startActivity(Intent(this, RegisterActivity::class.java))
+        val intent = Intent(this, RegisterActivity::class.java)
+        startActivity(intent)
     }
 
     // Métodos para las acciones principales
@@ -47,6 +55,6 @@ class MainActivity : AppCompatActivity() {
 
     // Método para cuando se hace click en un servicio
     fun onServiceClick(view: View) {
-        Toast.makeText(this, "Próximamente podrás agendar este servicio", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, "Selecciona un servicio para agendar", Toast.LENGTH_SHORT).show()
     }
 }

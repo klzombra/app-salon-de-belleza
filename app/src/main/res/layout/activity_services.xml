@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@color/white">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Nuestros Servicios"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="30dp"
+        android:textColor="@color/black" />
+
+    <Button
+        android:id="@+id/btnCortes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="💇 Cortes de Cabello"
+        android:textSize="18sp"
+        android:layout_marginBottom="15dp"
+        android:backgroundTint="@color/purple_200"
+        android:textColor="@color/white" />
+
+    <Button
+        android:id="@+id/btnManicure"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="💅 Servicios de Manicure"
+        android:textSize="18sp"
+        android:layout_marginBottom="30dp"
+        android:backgroundTint="@color/purple_200"
+        android:textColor="@color/white" />
+
+    <Button
+        android:id="@+id/btnVolver"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Volver al Inicio"
+        android:backgroundTint="@color/gray" />
+
+</LinearLayout>

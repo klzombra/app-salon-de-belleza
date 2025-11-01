@@ -1,22 +1,40 @@
 <resources>
-    <!-- Nombre de la app -->
-    <string name="app_name">Tienda X</string>
+    <string name="app_name">Belleza Express</string>
 
-    <!-- Descripciones e imágenes -->
-    <string name="logo_tienda_desc">Logo de la Tienda X</string>
-    <string name="banner_tienda_desc">Banner de promoción de Tienda X</string>
-    <string name="producto_foto_desc">Imagen del producto</string>
-    <string name="icono_producto_desc">Icono del producto</string>
+    <!-- Login Activity -->
+    <string name="login_title">Iniciar Sesión</string>
 
-    <!-- Textos de navegación de fragments -->
+    <!-- Register Activity -->
+    <string name="register_title">Registrarse</string>
+
+    <!-- Profile Activity -->
+    <string name="profile_title">Mi Perfil</string>
+    <string name="welcome_message">Bienvenido</string>
+
+    <!-- Main Activity -->
+    <string name="belleza_express">Belleza Express</string>
+    <string name="salon_belleza_desc">Tu salón de belleza de confianza. Realzamos tu belleza natural con los mejores tratamientos y profesionales.</string>
+    <string name="nuestros_servicios">Nuestros Servicios</string>
+    <string name="corte">Corte</string>
+    <string name="manicure">Manicure</string>
+    <string name="agendar_cita">📞 Agendar Cita</string>
+    <string name="ver_ubicacion">📍 Ver Ubicación</string>
+
+    <!-- Servicios -->
+    <string name="corte_precio">$25.000</string>
+    <string name="manicure_precio">$18.000</string>
+
+    <!-- Botones -->
+    <string name="ingresar">Ingresar</string>
+    <string name="registrarse">Registrarse</string>
+
+    <!-- Placeholders para eliminar errores -->
     <string name="next">Siguiente</string>
     <string name="previous">Anterior</string>
-    <string name="lorem_ipsum">Esta es una descripción de ejemplo (Lorem ipsum).</string>
-
-    <!-- Etiquetas de fragments -->
+    <string name="lorem_ipsum">Texto de ejemplo</string>
+    <string name="producto_foto_desc">Foto del producto</string>
+    <string name="icono_producto_desc">Icono del producto</string>
+    <string name="action_settings">Configuración</string>
     <string name="first_fragment_label">Primer Fragmento</string>
     <string name="second_fragment_label">Segundo Fragmento</string>
-
-    <!-- Menú principal -->
-    <string name="action_settings">Configuración</string>
 </resources>

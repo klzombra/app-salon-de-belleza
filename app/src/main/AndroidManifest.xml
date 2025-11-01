@@ -2,8 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Permiso para conexión con Supabase -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
 
     <application
         android:allowBackup="true"
@@ -16,7 +16,7 @@
         android:theme="@style/Theme.MyApplicationArturoCashFaster"
         tools:targetApi="31">
 
-        <!-- LOGIN ACTIVITY (Pantalla inicial del app) -->
+        <!-- MAIN ACTIVITY (Home/Pantalla principal) -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -27,9 +27,11 @@
             </intent-filter>
         </activity>
 
+        <!-- LOGIN ACTIVITY -->
         <activity
             android:name=".LoginActivity"
             android:exported="false"
+            android:label="Iniciar Sesión"
             android:theme="@style/Theme.MyApplicationArturoCashFaster" />
 
         <!-- REGISTER ACTIVITY -->
@@ -39,14 +41,12 @@
             android:label="Registrarse"
             android:theme="@style/Theme.MyApplicationArturoCashFaster" />
 
-        <!-- PERFIL DEL USUARIO (después del login) -->
+        <!-- PROFILE ACTIVITY -->
         <activity
             android:name=".ProfileActivity"
             android:exported="false"
             android:label="Mi Perfil"
             android:theme="@style/Theme.MyApplicationArturoCashFaster" />
 
-
     </application>
-
 </manifest>
